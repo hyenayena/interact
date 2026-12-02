@@ -16,7 +16,7 @@ const tmp = () => {
 	return d;
 };
 
-function setup(over: {state?: string; baseUrl?: () => string; roots?: string[]} = {}) {
+function setup(over: {state?: string; link?: (p: string) => string; roots?: string[]} = {}) {
 	const root = tmp();
 	const data = path.join(root, 'data');
 	const work = path.join(root, 'work');
@@ -25,7 +25,7 @@ function setup(over: {state?: string; baseUrl?: () => string; roots?: string[]} 
 	const command = createCommand({
 		store,
 		log: noopLog,
-		web: {baseUrl: over.baseUrl ?? (() => 'http://127.0.0.1:8080'), status: () => ({state: over.state ?? 'running'}) as never},
+		web: {link: over.link ?? (p => `http://127.0.0.1/login?code=c&next=${encodeURIComponent(p)}`), status: () => ({state: over.state ?? 'running'}) as never},
 		fileRoots: over.roots ?? [work],
 	});
 	return {store, command, work, root};
@@ -92,7 +92,7 @@ test('new makes a view only graph from inline JSON', async () => {
 	const [rec] = await store.list();
 	assert.equal(rec!.interactive, false);
 	assert.equal(c.out[0], `Graph ${rec!.id} (view only): 2 nodes, 1 edges`);
-	assert.equal(c.out[1], `Open: http://127.0.0.1:8080/interact/graph/${rec!.id}`);
+	assert.equal(c.out[1], `Open: http://127.0.0.1/login?code=c&next=${encodeURIComponent(`/interact/graph/${rec!.id}`)}`);
 	assert.equal(c.out.length, 2);
 });
 
@@ -109,7 +109,7 @@ test('new --interactive says where the result goes', async () => {
 
 test('new survives an unavailable web address', async () => {
 	const {command} = setup({
-		baseUrl: () => {
+		link: () => {
 			throw new Error('The web module is not loaded');
 		},
 	});

@@ -10,7 +10,8 @@ import {GRAPH_ID_RE, type GraphRecord, type GraphStore} from './graph/store.js';
 export type CommandDeps = {
 	store: GraphStore;
 	log: Logger;
-	web: {baseUrl(): string; status(): WebStatus};
+	// link: a page URL that signs the browser in once (the web module's pages need a sign-in).
+	web: {link(path: string): string; status(): WebStatus};
 	fileRoots?: readonly string[];
 };
 
@@ -129,7 +130,7 @@ export function createCommand(deps: CommandDeps): Command {
 		const record = await store.create(input, interactive);
 		let open: string;
 		try {
-			open = `${web.baseUrl()}/interact/graph/${record.id}`;
+			open = web.link(`/interact/graph/${record.id}`);
 		} catch {
 			open = '(the web server address is not available)';
 		}
