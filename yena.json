@@ -1,6 +1,7 @@
 {
 	"name": "interact",
 	"version": "0.2.1",
+	"category": "io",
 	"description": "Web pages the assistant makes for you: graphs to view and edit",
 	"runtime": "node",
 	"entry": "src/index.ts",
