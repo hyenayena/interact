@@ -15,6 +15,11 @@ const plugin: ModulePlugin = host => {
 	unregister?.();
 	const offs = routes.map(registerRoute);
 	unregister = () => offs.forEach(off => off());
+	// A reload (mod reload): the routes leave web, so the new copy registers its own.
+	host.onDispose?.(() => {
+		unregister?.();
+		unregister = undefined;
+	});
 	log.debug('plugin loaded', {routes: routes.length});
 	return [createCommand({store, log, web: {link: webLink, status: webStatus}})];
 };
