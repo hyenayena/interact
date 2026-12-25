@@ -6,6 +6,7 @@ Web pages the assistant makes for you. The first kind is a graph: nodes and edge
 |---|---|
 | Category | `io` |
 | Commands | `interact` |
+| Skill | [SKILL.md](SKILL.md), how an assistant uses it |
 | Depends on | `web` (the pages), `chat` (`postToChat`, the result message), `core` (the text kit for command output) |
 | Data | `<YENA_DATA>/interact/graphs/` |
 | Environment | none; the web address and port come from `web` |

@@ -1,7 +1,8 @@
 {
 	"name": "interact",
-	"version": "0.2.4",
+	"version": "0.2.5",
 	"category": "io",
+	"skill": "SKILL.md",
 	"description": "Web pages the assistant makes for you: graphs to view and edit",
 	"runtime": "node",
 	"entry": "src/index.ts",
