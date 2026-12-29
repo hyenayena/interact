@@ -4,7 +4,7 @@ import {postToChat} from './deps/chat.js';
 import {registerRoute, webLink, webStatus} from './deps/web.js';
 import {createGraphRoutes} from './graph/routes.js';
 import {createGraphStore} from './graph/store.js';
-import {noopLog} from './log.js';
+import {noopLog} from './deps/host.js';
 
 let unregister: (() => void) | undefined;
 

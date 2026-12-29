@@ -3,7 +3,7 @@ import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, wri
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {afterEach, test} from 'node:test';
-import {noopLog} from '../../src/log.js';
+import {noopLog} from '../../src/deps/host.js';
 import {COLORS, diffGraph, styleOf, validateGraph} from '../../src/graph/schema.js';
 import {createGraphStore, KEEP_GRAPHS, StoreError} from '../../src/graph/store.js';
 

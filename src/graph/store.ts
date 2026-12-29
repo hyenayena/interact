@@ -1,7 +1,8 @@
 import {randomBytes} from 'node:crypto';
-import {mkdir, readdir, readFile, rename, rm, stat, writeFile} from 'node:fs/promises';
+import {readdir, readFile, rm, stat} from 'node:fs/promises';
 import path from 'node:path';
 import type {Logger} from '../../../../src/api.js';
+import {writeFileAtomic} from '../deps/host.js';
 import {applyStyles, checkEdges, checkNodeStyles, styleOf, validateGraph, type GraphChange, type GraphEdge, type GraphInput, type GraphNode, type NodeStyle} from './schema.js';
 
 export const GRAPH_ID_RE = /^[A-Za-z0-9_-]{16}$/;
@@ -55,16 +56,7 @@ export function createGraphStore(options: StoreOptions): GraphStore {
 	};
 
 	const write = async (record: GraphRecord): Promise<void> => {
-		await mkdir(dir, {recursive: true, mode: 0o700});
-		const target = fileOf(record.id);
-		const temp = `${target}.${random(6).toString('hex')}.tmp`;
-		try {
-			await writeFile(temp, JSON.stringify(record), {mode: 0o600, flag: 'wx'});
-			await rename(temp, target);
-		} catch (err) {
-			await rm(temp, {force: true});
-			throw err;
-		}
+		await writeFileAtomic(fileOf(record.id), JSON.stringify(record));
 	};
 
 	const read = async (id: string): Promise<GraphRecord | undefined> => {
@@ -87,6 +79,7 @@ export function createGraphStore(options: StoreOptions): GraphStore {
 	const exclusive = async <T>(id: string, work: () => Promise<T>): Promise<T> => {
 		const previous = locks.get(id) ?? Promise.resolve();
 		const run = previous.then(work, work);
+		// quiet: only the order matters here; the caller gets the failure
 		const tail = run.catch(() => undefined);
 		locks.set(id, tail);
 		try {
