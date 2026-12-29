@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {afterEach, test} from 'node:test';
 import {createCommand} from '../src/commands.js';
-import {noopLog} from '../src/log.js';
+import {noopLog} from '../src/deps/host.js';
 import {createGraphStore} from '../src/graph/store.js';
 
 const dirs: string[] = [];

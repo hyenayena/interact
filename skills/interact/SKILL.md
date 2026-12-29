@@ -1,6 +1,7 @@
 ---
 name: interact
 description: Show the user a graph (nodes and edges) as a page in their browser, and let them edit it and send back the changes, with the interact console command. Use for dependencies, architecture, flows or relations that are hard to read as text, or when the user should rearrange connections themselves.
+commands: interact
 ---
 
 # Graph pages

@@ -1,11 +1,12 @@
 {
 	"name": "interact",
-	"version": "0.2.5",
+	"version": "0.2.7",
 	"category": "io",
-	"skill": "SKILL.md",
+	"skills": ["skills/interact/SKILL.md"],
 	"description": "Web pages the assistant makes for you: graphs to view and edit",
 	"runtime": "node",
 	"entry": "src/index.ts",
+	"host": "^0.11.7",
 	"export": {"deny": []},
 	"dependencies": {
 		"chat": {
